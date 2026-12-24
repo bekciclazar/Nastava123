@@ -1,0 +1,49 @@
+@page "/add"
+@rendermode InteractiveServer
+@inject RentalService Service
+@inject NavigationManager Nav
+
+<h1>Novi događaj</h1>
+
+
+<div>
+    <label>Korisnik</label>
+    <input @bind="newEvent.Customer" />
+</div>
+<div>
+    <label>Model auta</label>
+    <input @bind="newEvent.CarModel" />
+</div>
+<div>
+    <label>Datum</label>
+    <input type="date" @bind="newEvent.StartDate" />
+</div>
+<div>
+    <label>Broj dana</label>
+    <input type="number" @bind="newEvent.Days" />
+</div>
+<div>
+    <label>Cena po danu</label>
+    <input type="number" @bind="newEvent.PricePerDay" />
+</div>
+
+<button class="btn btn-primary" @onclick="Save">Sačuvaj</button>
+<a href="" class="btn btn-secondary">Nazad</a>
+
+@code {
+    private Rent newEvent = new Rent { StartDate = DateTime.Today };
+    private string? errorMessage;
+
+    private void Save()
+    {
+        try
+        {
+            Service.Insert(newEvent);
+            Nav.NavigateTo("/");
+        }
+        catch (ArgumentException ex)
+        {
+            errorMessage = ex.Message;
+        }
+    }
+}

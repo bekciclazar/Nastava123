@@ -1,0 +1,51 @@
+@page "/"
+@rendermode InteractiveServer
+@inject RentalService Service
+
+<h1>Rent</h1>
+
+<a href="add">Novi rent</a>
+
+    <table>
+        <tr>
+            <th>Korisnik</th>
+            <th>Model auta</th>
+            <th>Datum</th>
+            <th>Broj dana</th>
+            <th>Cena po danu</th>
+            <th></th>
+        </tr>
+        @foreach (Rent e in rentals)
+        {
+            <tr>
+                <td>@e.Customer</td>
+                <td>@e.CarModel</td>
+                <td>@e.StartDate.ToString("dd.MM.yyyy.")</td>
+                <td>@e.Days</td>
+                <td>@(e.PricePerDay)</td>
+                <td>
+                    <button @onclick="() => Delete(e.IdRental)">
+                        Obriši
+                    </button>
+                </td>
+            </tr>
+        }
+    </table>
+
+    <p>Ukupno događaja: @rentals.Count</p>
+
+
+@code {
+    private List<Rent> rentals = new List<Rent>();
+
+    protected override void OnInitialized()
+    {
+        rentals = Service.GetAll();
+    }
+
+    private void Delete(int id)
+    {
+        Service.Delete(id);
+        rentals = Service.GetAll();
+    }
+}
